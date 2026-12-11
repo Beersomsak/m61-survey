@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>รวมแบบสอบถามโครงงาน ม.6/1</title>
-<meta name="claude:search" content="หน้าเว็บรวมลิงก์แบบสอบถาม Google Forms และโปรแกรมบนเว็บของโครงงานคณิตศาสตร์นักเรียน ม.6/1 4 กลุ่ม ผู้อ่านดูว่าแต่ละกลุ่มถามเรื่องอะไร ใครตอบได้ อ่านคำชี้แจง แล้วกดปุ่มไปตอบ และติ๊กว่าตอบแล้ว หน้าตาเหมือนบอร์ดประกาศของโรงเรียน มีการ์ดสีของแต่ละกลุ่ม">
+<meta name="claude:search" content="หน้าเว็บรวมลิงก์แบบสอบถาม Google Forms และโปรแกรมบนเว็บของโครงงานคณิตศาสตร์นักเรียน ม.6/1 4 กลุ่ม ผู้อ่านดูว่าแต่ละกลุ่มถามเรื่องอะไร ใครตอบได้ อ่านคำชี้แจง แล้วกดปุ่มไปตอบ ทำเครื่องหมายว่าตอบแล้ว และสแกน QR Code ของหน้า หน้าตาเหมือนบอร์ดประกาศของโรงเรียน มีการ์ดสีของแต่ละกลุ่ม">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +73,13 @@ a{color:inherit}
 .box h3{font-size:19px;margin-bottom:8px}
 .box p+p{margin-top:8px}
 .foot{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.qrbox{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--blue2);border-radius:20px;padding:24px}
+.qrbox h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:8px}
+.qrbox p{margin-bottom:8px}
+.qr{background:#fff;border-radius:14px;padding:10px;width:200px;height:200px}
+.qr svg{width:100%;height:100%;display:block}
+.url{font-weight:700;overflow-wrap:anywhere}
+@media(max-width:520px){.qrbox{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14264f;color:#fff;padding:10px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 @media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -87,11 +94,11 @@ a{color:inherit}
 <svg class="dots" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" id="dg"></g></svg>
 <div class="wrap">
 <div>
-<h1>ช่วยตอบแบบสอบถาม <span style="white-space:nowrap">โครงงานคณิตศาสตร์</span> ม.6/1</h1>
-<p class="sub">นักเรียน ม.6/1 รายวิชา ค33206 โครงงานคณิตศาสตร์ 2 โรงเรียนกุดชุมวิทยาคม กำลังเก็บข้อมูลจริงสำหรับโครงงาน ใช้เวลาไม่นาน คำตอบของทุกคนช่วยให้เพื่อนทำโครงงานเสร็จ</p>
+<h1>ขอความอนุเคราะห์ตอบแบบสอบถาม <span style="white-space:nowrap">โครงงานคณิตศาสตร์</span></h1>
+<p class="sub">นักเรียนชั้นมัธยมศึกษาปีที่ 6/1 รายวิชาโครงงานคณิตศาสตร์ 2 (ค33206) โรงเรียนกุดชุมวิทยาคม อยู่ในขั้นตอนการเก็บรวบรวมข้อมูลเพื่อใช้ในการศึกษาโครงงาน จึงขอความอนุเคราะห์ท่านสละเวลาตอบแบบสอบถามหรือทดลองใช้โปรแกรมของแต่ละกลุ่ม ข้อมูลของท่านมีความสำคัญต่อความถูกต้องของผลการศึกษา</p>
 </div>
 <div class="prog" aria-live="polite">
-<p>คุณตอบแล้ว</p>
+<p>ท่านตอบแล้ว</p>
 <b id="cnt">0</b> <span id="tot">จาก 4 กลุ่ม</span>
 <div class="bar"><i id="bar"></i></div>
 </div>
@@ -101,10 +108,10 @@ a{color:inherit}
 <div class="band" style="padding-top:0">
 <div class="wrap">
 <div class="how">
-<div><b>อ่านการ์ด</b><span>ดูว่าเราเป็นคนที่กลุ่มนั้นต้องการไหม</span></div>
-<div><b>กดปุ่มไปตอบ</b><span>ลิงก์เปิดในหน้าใหม่</span></div>
-<div><b>ตอบตามจริง</b><span>ไม่มีถูกหรือผิด</span></div>
-<div><b>ติ๊ก “ตอบแล้ว”</b><span>จะได้ไม่ตอบซ้ำ</span></div>
+<div><b>1. ตรวจสอบคุณสมบัติ</b><span>พิจารณาว่าท่านอยู่ในกลุ่มเป้าหมายของโครงงานหรือไม่</span></div>
+<div><b>2. เปิดแบบสอบถาม</b><span>ลิงก์จะเปิดในหน้าต่างใหม่</span></div>
+<div><b>3. ตอบตามความเป็นจริง</b><span>คำตอบไม่มีถูกหรือผิด</span></div>
+<div><b>4. บันทึกสถานะ</b><span>ทำเครื่องหมาย “ตอบแล้ว” เพื่อป้องกันการตอบซ้ำ</span></div>
 </div>
 </div>
 </div>
@@ -116,28 +123,40 @@ a{color:inherit}
 <section class="band" style="padding-top:0">
 <div class="wrap rules">
 <div>
-<h2>คำชี้แจงสำหรับผู้ตอบ</h2>
+<h2>คำชี้แจงในการตอบแบบสอบถาม</h2>
 <ol>
-<li>ตอบ <b>คนละ 1 ครั้ง</b> ต่อ 1 กลุ่ม ถ้าตอบซ้ำ ข้อมูลจะนับเกินและผลโครงงานจะคลาดเคลื่อน</li>
-<li>ตอบตามความจริงของตัวเอง ไม่ต้องตอบให้ “ดูดี” คำตอบตรงไปตรงมาทำให้ผลโครงงานเชื่อถือได้</li>
-<li>อ่านหน่วยในแต่ละข้อก่อนพิมพ์ เช่น นาทีหรือวินาที เซนติเมตรหรือเมตร ใส่ผิดหน่วยตัวเลขจะใช้ไม่ได้</li>
-<li>ถ้าไม่ใช่กลุ่มคนที่การ์ดบอกไว้ ข้ามกลุ่มนั้นได้เลย</li>
-<li>บางฟอร์มถามชื่อเล่นหรืออีเมล ให้ตอบตามที่ฟอร์มถาม</li>
-<li>คำตอบใช้เพื่อการเรียนในรายวิชานี้เท่านั้น กลุ่มจะสรุปผลเป็นภาพรวม ไม่เปิดเผยคำตอบของใครเป็นรายคน</li>
+<li>ผู้ตอบแต่ละท่านโปรดตอบแบบสอบถาม<b>เพียง 1 ครั้ง</b>ต่อ 1 โครงงาน เนื่องจากการตอบซ้ำจะทำให้ข้อมูลคลาดเคลื่อน</li>
+<li>โปรดตอบตามความเป็นจริงและความคิดเห็นของท่าน เพื่อให้ผลการศึกษามีความน่าเชื่อถือ</li>
+<li>โปรดตรวจสอบหน่วยที่กำหนดในแต่ละข้อก่อนกรอกข้อมูล เช่น นาที วินาที หรือกิโลกรัม หากใช้หน่วยไม่ตรงกัน ข้อมูลจะไม่สามารถนำไปวิเคราะห์ได้</li>
+<li>หากท่านไม่อยู่ในกลุ่มเป้าหมายที่ระบุไว้ สามารถข้ามโครงงานนั้นได้</li>
+<li>แบบสอบถามบางฉบับขอชื่อเล่น โปรดกรอกตามที่แบบสอบถามกำหนด</li>
+<li>ข้อมูลที่ได้รับจะใช้เพื่อการศึกษาในรายวิชานี้เท่านั้น และนำเสนอผลในภาพรวม โดยไม่เปิดเผยข้อมูลของผู้ตอบเป็นรายบุคคล</li>
 </ol>
 </div>
 <div class="box">
-<h3>เปิดลิงก์ไม่ได้ ทำอย่างไร</h3>
-<p>ฟอร์มบางอันให้เข้าบัญชี Google ก่อน ลองเข้าด้วยบัญชีโรงเรียนหรือบัญชีส่วนตัว</p>
-<p>ถ้าเปิดในแอป LINE หรือ Facebook แล้วค้าง ให้กด “เปิดในเบราว์เซอร์” (Chrome หรือ Safari)</p>
-<p>โปรแกรมของกลุ่มนมสดอาจขึ้นข้อความว่าแอปสร้างโดยผู้ใช้ Google Apps Script เป็นเรื่องปกติ ใช้งานต่อได้</p>
-<p>ยังเข้าไม่ได้ แจ้งกลุ่มเจ้าของงาน หรือครูประจำวิชา</p>
+<h3>กรณีไม่สามารถเปิดลิงก์ได้</h3>
+<p>แบบสอบถามบางฉบับอาจกำหนดให้ลงชื่อเข้าใช้บัญชี Google ก่อน โปรดใช้บัญชีของโรงเรียนหรือบัญชีส่วนตัว</p>
+<p>หากเปิดผ่านแอปพลิเคชัน LINE หรือ Facebook แล้วหน้าเว็บไม่แสดงผล โปรดเลือก “เปิดในเบราว์เซอร์” (Chrome หรือ Safari)</p>
+<p>โปรแกรมของกลุ่มนมสดจะแสดงข้อความ “แอปพลิเคชันนี้สร้างโดยผู้ใช้ Google Apps Script” ซึ่งเป็นข้อความปกติของระบบ สามารถใช้งานต่อได้</p>
+<p>หากยังไม่สามารถเข้าใช้งานได้ โปรดแจ้งสมาชิกกลุ่มเจ้าของโครงงานหรือครูประจำวิชา</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap qrbox">
+<div class="qr"><svg role="img" aria-label="QR Code ของหน้านี้" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#14264f" d="M2 2.5h7m2 0h2m2 0h1m4 0h1m3 0h7m-29 1h1m5 0h1m1 0h2m1 0h4m3 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m9 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m6 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m2 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h1m1 0h1m-17 1h1m5 0h1m1 0h1m1 0h8m1 0h1m1 0h2m2 0h3m-27 1h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m-28 1h1m1 0h1m3 0h2m2 0h3m2 0h4m1 0h2m-21 1h1m1 0h2m2 0h3m4 0h2m2 0h5m1 0h2m-26 1h1m2 0h1m1 0h2m2 0h4m1 0h2m2 0h3m1 0h1m5 0h1m-29 1h3m2 0h1m2 0h1m1 0h4m1 0h6m1 0h3m2 0h2m-28 1h1m1 0h2m1 0h3m1 0h1m2 0h5m4 0h5m-27 1h1m8 0h2m7 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-26 1h1m2 0h3m8 0h1m1 0h1m5 0h2m-27 1h3m5 0h4m3 0h1m1 0h3m2 0h3m1 0h3m-29 1h3m2 0h2m5 0h4m1 0h3m4 0h2m2 0h1m-29 1h1m1 0h3m2 0h2m1 0h3m6 0h1m1 0h1m1 0h2m-25 1h1m2 0h4m1 0h1m2 0h2m2 0h3m1 0h6m1 0h3m-21 1h1m3 0h7m1 0h1m3 0h2m-26 1h7m4 0h5m1 0h1m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h3m1 0h1m1 0h2m2 0h2m3 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h1m1 0h1m2 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h3m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h3m4 0h6m-28 1h1m5 0h1m4 0h2m1 0h1m7 0h1m2 0h2m1 0h1m-29 1h7m1 0h3m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg></div>
+<div>
+<h2>QR Code สำหรับเผยแพร่</h2>
+<p>สแกน QR Code เพื่อเข้าถึงหน้ารวมแบบสอบถามนี้ หรือใช้ลิงก์ด้านล่างในการเผยแพร่ต่อ</p>
+<p class="url">https://beersomsak.github.io/m61-survey/</p>
+<button class="btn" type="button" id="cpurl">คัดลอกลิงก์หน้านี้</button>
 </div>
 </div>
 </section>
 
 <footer class="band" style="padding-top:0">
-<div class="wrap foot">ค33206 โครงงานคณิตศาสตร์ 2 · ม.6/1 · ภาคเรียนที่ 2/2569 · โรงเรียนกุดชุมวิทยาคม · ครูสมศักดิ์ น้ำทอง</div>
+<div class="wrap foot">รายวิชาโครงงานคณิตศาสตร์ 2 (ค33206) · ชั้นมัธยมศึกษาปีที่ 6/1 · ภาคเรียนที่ 2 ปีการศึกษา 2569 · โรงเรียนกุดชุมวิทยาคม · ครูประจำวิชา: ครูสมศักดิ์ น้ำทอง</div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -152,26 +171,26 @@ food:'<rect x="8" y="30" width="34" height="7" rx="3" fill="#fff" opacity=".6"/>
 heart:'<path d="M36 60S8 44 8 26c0-9 7-15 15-15 6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 18-28 34-28 34z" fill="#fff"/><path d="M16 34h10l5-9 7 17 5-8h13" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const G=[
-{id:'lukma',c:'#7b3fe4',ic:'people',g:'กลุ่มลูกหมาสามตัว',t:'สมการความสำเร็จและกลยุทธ์การเลือกคณะของเด็ก ม.6',kind:'form',
- who:['นักเรียน ม.6'],meta:'30 ข้อ · 7 หน้า · ประมาณ 5 นาที',
- about:'ถามเรื่องการเตรียมตัวเข้ามหาวิทยาลัย: คณะและมหาวิทยาลัยเป้าหมาย รอบที่จะยื่น เกรด การแบ่งเวลา ผลงานที่ตรงกับคณะ การสนับสนุนจากครอบครัว และความพร้อมในการสมัคร',
- tips:['เตรียมเกรดเฉลี่ยสะสม (GPAX) ปัจจุบัน และชื่อคณะ มหาวิทยาลัยที่อยากเข้า','ข้อที่ให้เลือก 1–5: 5 = มากที่สุด 1 = น้อยที่สุด เลือกตามที่ตรงกับตัวเองจริง','มีหลายหน้า กด “ถัดไป” จนถึงหน้าสุดท้าย แล้วกด “ส่ง”'],
+{id:'lukma',c:'#7b3fe4',ic:'people',g:'กลุ่มลูกหมาสามตัว',t:'สมการความสำเร็จและกลยุทธ์การเลือกคณะของนักเรียนชั้นมัธยมศึกษาปีที่ 6',kind:'form',
+ who:['นักเรียนชั้นมัธยมศึกษาปีที่ 6'],meta:'30 ข้อ · 7 ส่วน · ใช้เวลาประมาณ 5 นาที',
+ about:'เพื่อศึกษาปัจจัยที่เกี่ยวข้องกับการเตรียมตัวและการตัดสินใจเข้าศึกษาต่อในระดับอุดมศึกษา ได้แก่ ผลสัมฤทธิ์ทางการเรียน ทักษะการบริหารจัดการเวลา ความสอดคล้องของผลงานกับเกณฑ์รับสมัคร การสนับสนุนจากครอบครัว และความพร้อมในการเข้าศึกษาต่อ',
+ tips:['โปรดเตรียมข้อมูลผลการเรียนเฉลี่ยสะสม (GPAX) ปัจจุบัน คณะ และมหาวิทยาลัยเป้าหมาย','ข้อคำถามแบบมาตราส่วนประมาณค่า 5 ระดับ: 5 หมายถึง มากที่สุด และ 1 หมายถึง น้อยที่สุด','แบบสอบถามมีหลายส่วน โปรดกด “ถัดไป” จนถึงส่วนสุดท้าย แล้วกด “ส่ง”'],
  url:'https://docs.google.com/forms/d/e/1FAIpQLSeZazcbjNJTgWtS1YIiwllTrDLStRZeMFkQgIiBNXswtsyfWw/viewform?usp=header'},
 {id:'khaotom',c:'#0b7a85',ic:'clock',g:'กลุ่มข้าวต้มปลาวาฬ',t:'การวิเคราะห์เวลารอคิวซื้ออาหารในโรงอาหาร',kind:'form',
- who:['คนที่ซื้ออาหารในโรงอาหาร','พักเที่ยง 12.00–13.00 น.'],meta:'5 ข้อ · ต้องตอบทุกข้อ',
- about:'ถามว่าซื้อร้านไหน มีคนต่อคิวอยู่ข้างหน้ากี่คน และรอคิวนานเท่าไร เพื่อหาว่าร้านไหน ช่วงไหน รอนานที่สุด',
- tips:['ตอนเริ่มต่อคิว นับคนที่อยู่ข้างหน้า แล้วจับเวลาตั้งแต่เริ่มต่อคิวจนได้อาหาร','พิมพ์เวลาให้มีคำว่า นาที และ วินาที เช่น 3 นาที 50 วินาที จะได้ไม่สับสน','ฟอร์มถามชื่อเล่นด้วย และมีร้านให้เลือก 9 ร้าน','ซื้อหลายวัน ตอบได้วันละครั้ง'],
+ who:['ผู้ซื้ออาหารในโรงอาหาร','ช่วงพักกลางวัน 12.00–13.00 น.'],meta:'5 ข้อ · ต้องตอบทุกข้อ',
+ about:'เพื่อเก็บข้อมูลร้านอาหารที่เลือกซื้อ จำนวนผู้ต่อคิวก่อนหน้า และระยะเวลาที่รอคิว สำหรับวิเคราะห์ว่าร้านอาหารและช่วงเวลาใดมีระยะเวลารอคิวนานที่สุด',
+ tips:['เมื่อเริ่มต่อคิว โปรดนับจำนวนผู้ที่อยู่ก่อนหน้า และจับเวลาตั้งแต่เริ่มต่อคิวจนได้รับอาหาร','โปรดระบุระยะเวลาโดยมีหน่วยกำกับ เช่น 3 นาที 50 วินาที เพื่อป้องกันความคลาดเคลื่อน','แบบสอบถามขอชื่อเล่น และมีร้านอาหารให้เลือก 9 ร้าน','กรณีซื้ออาหารหลายวัน สามารถตอบได้วันละ 1 ครั้ง'],
  url:'https://docs.google.com/forms/d/e/1FAIpQLSfsWCUizD9q6NcEwrsWGRfXRdBpfUYjW5Oq-FjDCfHdU1obBQ/viewform'},
-{id:'nomsod',c:'#d1495b',ic:'pill',g:'กลุ่มนมสด',t:'Paracetamol Math Lab โปรแกรมคำนวณปริมาณยาพาราเซตามอล',kind:'app',
- who:['นักเรียน ม.6'],meta:'โปรแกรมบนเว็บ · ไม่มีแบบสอบถามในหน้า',
- about:'โปรแกรมคิดปริมาณยาจากน้ำหนักตัว (10–15 มก. ต่อน้ำหนัก 1 กก.) แล้วแปลงเป็นจำนวน มล. ของยาน้ำเชื่อม หรือจำนวนเม็ด พร้อมโชว์สูตรที่ใช้ กลุ่มอยากให้เพื่อนลองใช้',
- tips:['กรอกอายุ (ปี) และน้ำหนัก (กิโลกรัม) ใช้ตัวเลขสมมติได้ เช่น อายุ 8 ปี น้ำหนัก 24 กก.','เลือก “ยาน้ำเชื่อม” หรือ “ยาเม็ด” และความเข้มข้นบนฉลาก','กด “คำนวณตัวอย่างทางคณิตศาสตร์” แล้วดูผลกับสูตรด้านล่าง'],
- note:'โปรแกรมนี้เป็นสื่อเรียนคณิตศาสตร์ของนักเรียน ห้ามใช้ผลตัดสินใจใช้ยาเอง ก่อนใช้ยาจริงให้อ่านฉลากหรือถามเภสัชกร',
+{id:'nomsod',c:'#d1495b',ic:'pill',g:'กลุ่มนมสด',t:'Paracetamol Math Lab: โปรแกรมคำนวณปริมาณยาพาราเซตามอล',kind:'app',
+ who:['นักเรียนชั้นมัธยมศึกษาปีที่ 6'],meta:'โปรแกรมบนเว็บ · ทดลองใช้งาน',
+ about:'โปรแกรมคำนวณปริมาณยาตามน้ำหนักตัว (10–15 มิลลิกรัมต่อน้ำหนัก 1 กิโลกรัม) และแปลงหน่วยเป็นปริมาตรของยาน้ำเชื่อม (มิลลิลิตร) หรือจำนวนเม็ด พร้อมแสดงสูตรคณิตศาสตร์ที่ใช้ กลุ่มผู้จัดทำขอความอนุเคราะห์ให้ทดลองใช้งาน',
+ tips:['กรอกอายุ (ปี) และน้ำหนัก (กิโลกรัม) โดยใช้ข้อมูลสมมติได้ เช่น อายุ 8 ปี น้ำหนัก 24 กิโลกรัม','เลือกรูปแบบยา “ยาน้ำเชื่อม” หรือ “ยาเม็ด” และความเข้มข้นตามฉลาก','กด “คำนวณตัวอย่างทางคณิตศาสตร์” แล้วพิจารณาผลลัพธ์และสูตรที่แสดง'],
+ note:'โปรแกรมนี้เป็นสื่อการเรียนรู้คณิตศาสตร์ที่จัดทำโดยนักเรียน ไม่ใช้ผลลัพธ์ในการตัดสินใจใช้ยาด้วยตนเอง ก่อนใช้ยาโปรดอ่านฉลากหรือปรึกษาเภสัชกร',
  url:'https://script.google.com/macros/s/AKfycbwn91WT9WeaN6bLNuCb2B-LT0AMxwgCX7uW6jI5l-yEzB0pmUrBM7Y2fBK-babzPIBSIA/exec'},
-{id:'lukmu',c:'#8a5a2b',ic:'food',g:'กลุ่มลูกหมูสามตัว',t:'ความถี่ในการกินฟาสต์ฟู้ดกับผลการเรียน',kind:'form',
- who:['นักเรียน ม.6'],meta:'12 ข้อ · หน้าเดียว',
- about:'ถามว่าชอบฟาสต์ฟู้ดแค่ไหน กินบ่อยแค่ไหน กินอะไร ช่วงไหน จ่ายครั้งละเท่าไร ดื่มน้ำอัดลมด้วยไหม และเกรดเฉลี่ย เพื่อดูว่าการกินฟาสต์ฟู้ดเกี่ยวกับผลการเรียนไหม',
- tips:['ช่องเกรดเฉลี่ย (GPAX) ไม่บังคับ แต่ขอให้ใส่ เพราะกลุ่มต้องใช้เทียบกับความถี่ที่กิน','นึกดูว่าช่วงนี้กินฟาสต์ฟู้ดกี่ครั้งต่อสัปดาห์ ก่อนเลือกคำตอบ','ชื่อเล่นไม่บังคับ'],
+{id:'lukmu',c:'#8a5a2b',ic:'food',g:'กลุ่มลูกหมูสามตัว',t:'ความสัมพันธ์ระหว่างความถี่ในการรับประทานอาหารฟาสต์ฟู้ดกับผลสัมฤทธิ์ทางการเรียน',kind:'form',
+ who:['นักเรียนชั้นมัธยมศึกษาปีที่ 6'],meta:'12 ข้อ · 1 ส่วน',
+ about:'เพื่อศึกษาพฤติกรรมการรับประทานอาหารฟาสต์ฟู้ด ได้แก่ ความชื่นชอบ ความถี่ ประเภทอาหาร ช่วงเวลา ค่าใช้จ่าย และการดื่มน้ำอัดลม ประกอบกับผลการเรียนเฉลี่ยสะสม เพื่อหาความสัมพันธ์กับผลสัมฤทธิ์ทางการเรียน',
+ tips:['ช่องผลการเรียนเฉลี่ยสะสม (GPAX) ไม่บังคับ แต่ขอความอนุเคราะห์ให้กรอก เนื่องจากเป็นข้อมูลหลักในการวิเคราะห์','โปรดพิจารณาความถี่ในการรับประทานอาหารฟาสต์ฟู้ดต่อสัปดาห์ในช่วงปัจจุบันก่อนเลือกคำตอบ','ช่องชื่อเล่นไม่บังคับกรอก'],
  url:'https://docs.google.com/forms/d/e/1FAIpQLSdfLCee9M1AFSb1sEDII2szR2w7eCavy_QnqUCZgmD98N85-g/viewform?usp=send_form'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -182,15 +201,15 @@ const cards=document.getElementById('cards');
 cards.innerHTML=G.map(x=>`<article class="card${done[x.id]?' done':''}" id="${x.id}" style="--c:${x.c}">
 <div class="head"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[x.ic]}</svg><div><p class="g">${esc(x.g)}</p><h2>${esc(x.t)}</h2></div></div>
 <div class="body">
-<div><h3>ใครตอบได้</h3><div class="who">${x.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div><p class="meta">${esc(x.meta)}</p></div>
-<div><h3>${x.kind==='app'?'โปรแกรมทำอะไร':'ถามเรื่องอะไร'}</h3><p>${esc(x.about)}</p></div>
-<div><h3>${x.kind==='app'?'วิธีลองใช้':'ก่อนตอบ'}</h3><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+<div><h3>กลุ่มเป้าหมาย</h3><div class="who">${x.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div><p class="meta">${esc(x.meta)}</p></div>
+<div><h3>${x.kind==='app'?'ลักษณะของโปรแกรม':'วัตถุประสงค์ของแบบสอบถาม'}</h3><p>${esc(x.about)}</p></div>
+<div><h3>${x.kind==='app'?'ขั้นตอนการทดลองใช้':'ข้อควรทราบก่อนตอบ'}</h3><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
 ${x.note?`<p class="note">${esc(x.note)}</p>`:''}
 </div>
 <div class="act">
-<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='app'?'เปิดโปรแกรมลองใช้':'ไปตอบแบบสอบถาม'} <span aria-hidden="true">→</span></a>
+<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='app'?'ทดลองใช้โปรแกรม':'ตอบแบบสอบถาม'} <span aria-hidden="true">→</span></a>
 <button class="btn" type="button" data-copy="${x.id}">คัดลอกลิงก์</button>
-<label class="chk"><input type="checkbox" id="done-${x.id}" data-id="${x.id}"${done[x.id]?' checked':''}> ${x.kind==='app'?'ลองแล้ว':'ตอบแล้ว'}</label>
+<label class="chk"><input type="checkbox" id="done-${x.id}" data-id="${x.id}"${done[x.id]?' checked':''}> ${x.kind==='app'?'ทดลองแล้ว':'ตอบแล้ว'}</label>
 </div>
 </article>`).join('');
 const cnt=document.getElementById('cnt'),bar=document.getElementById('bar');
@@ -200,9 +219,10 @@ upd();
 const toast=document.getElementById('toast');let tt;
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
 cards.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;document.getElementById(id).classList.toggle('done',e.target.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}upd()});
-cards.addEventListener('click',async e=>{const id=e.target.dataset.copy;if(!id)return;const x=G.find(g=>g.id===id);try{await navigator.clipboard.writeText(x.url);say('คัดลอกลิงก์ '+x.g+' แล้ว')}catch(_){say('คัดลอกไม่ได้ กดค้างที่ปุ่มไปตอบแทน')}});
+cards.addEventListener('click',async e=>{const id=e.target.dataset.copy;if(!id)return;const x=G.find(g=>g.id===id);try{await navigator.clipboard.writeText(x.url);say('คัดลอกลิงก์ '+x.g+' แล้ว')}catch(_){say('ไม่สามารถคัดลอกได้ โปรดกดค้างที่ปุ่มเพื่อคัดลอกลิงก์')}});
 let s=7,d='';for(let i=0;i<70;i++){s=s*16807%2147483647;const xx=s%100;s=s*16807%2147483647;const yy=s%100;d+=`<circle cx="${xx}" cy="${yy}" r="${1+(i%3)}"/>`}
 document.getElementById('dg').innerHTML=d;
+document.getElementById('cpurl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://beersomsak.github.io/m61-survey/');say('คัดลอกลิงก์หน้านี้แล้ว')}catch(_){say('ไม่สามารถคัดลอกได้')}});
 }
 </script>
 </body>
