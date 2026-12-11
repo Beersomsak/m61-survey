@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รวมแบบสอบถามโครงงาน ม.6/1</title>
+<meta name="claude:search" content="หน้าเว็บรวมลิงก์แบบสอบถาม Google Forms และโปรแกรมบนเว็บของโครงงานคณิตศาสตร์นักเรียน ม.6/1 4 กลุ่ม ผู้อ่านดูว่าแต่ละกลุ่มถามเรื่องอะไร ใครตอบได้ อ่านคำชี้แจง แล้วกดปุ่มไปตอบ และติ๊กว่าตอบแล้ว หน้าตาเหมือนบอร์ดประกาศของโรงเรียน มีการ์ดสีของแต่ละกลุ่ม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly school notice for students
+   IDEA the school's notice board: one pinned sheet per group, each with a tear-off "go answer" tab
+   PICTURE the four group cards themselves, each with its own drawn icon and colour field
+   COLOUR white ground, school blue band, one colour per group, yellow for "answered"
+   TYPE Prompt for titles + Sarabun for text
+   LAYOUT blue band with title and progress, then 2x2 cards; one column under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#18202e,#eef1f7);--soft:light-dark(#566176,#a9b3c6);--line:light-dark(#dfe4ee,#2a3346);--card:light-dark(#ffffff,#161d2c);--blue:#1747c9;--blue2:light-dark(#e8eefc,#1b2747);--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Sarabun',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Prompt',Tahoma,sans-serif;margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;position:relative}
+.top h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;letter-spacing:-.01em}
+.top .sub{font-size:18px;color:#dfe7ff;margin-top:10px;max-width:640px}
+.prog{background:#fff;color:#14264f;border-radius:20px;padding:16px 22px;min-width:210px}
+.prog b{font-family:'Prompt',sans-serif;font-size:40px;line-height:1}
+.prog .bar{height:10px;border-radius:5px;background:#e3e8f4;margin-top:10px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.prog p{font-size:15px;color:#4a5670}
+.dots{position:absolute;right:-40px;top:-40px;width:320px;height:320px;opacity:.14}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-34px;position:relative}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 6px 18px rgba(20,38,79,.08)}
+.how b{display:block;font-family:'Prompt',sans-serif;font-size:17px;color:var(--blue)}
+:root[data-theme=dark] .how b{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .how b{color:#8fb0ff}}
+.how span{font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:20px 24px;background:var(--c);color:#fff}
+.head svg{width:72px;height:72px}
+.head .g{font-size:15px;font-weight:600;opacity:.92}
+.head h2{font-size:clamp(20px,2.2vw,24px);font-weight:600}
+.body{padding:20px 24px 8px;display:flex;flex-direction:column;gap:14px;flex:1}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.meta{font-size:14.5px;color:var(--soft);margin-top:6px}
+.tag{background:var(--blue2);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:600}
+.body h3{font-size:16px;font-weight:600;color:var(--soft);margin-bottom:2px}
+.body ul{margin:0;padding-left:1.2em}
+.body li{margin:2px 0}
+.note{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);padding:10px 14px;border-radius:0 12px 12px 0;font-size:15.5px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 24px 22px;border-top:1px dashed var(--line);margin-top:10px}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#fff;text-decoration:none;font-family:'Prompt',sans-serif;font-weight:600;font-size:18px;padding:11px 22px;border-radius:14px;min-height:48px}
+.go:hover{filter:brightness(1.08)}
+.go:focus-visible,.btn:focus-visible,.chk input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{background:transparent;border:1.5px solid var(--line);color:var(--ink);font:600 15px 'Sarabun',sans-serif;padding:10px 16px;border-radius:12px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--soft)}
+.chk{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:#e0a800}
+.card.done{border-color:#e0a800}
+.card.done .head{box-shadow:inset 0 -6px 0 var(--yel)}
+.rules{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.rules h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.rules ol{margin:0;padding-left:1.3em}
+.rules li{margin:6px 0}
+.box{background:var(--blue2);border-radius:20px;padding:20px 24px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box p+p{margin-top:8px}
+.foot{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14264f;color:#fff;padding:10px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid,.rules{grid-template-columns:minmax(0,1fr)}.top .wrap{grid-template-columns:minmax(0,1fr)}.prog{min-width:0}}
+@media(max-width:460px){.how{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:52px minmax(0,1fr);padding:16px 18px}.head svg{width:52px;height:52px}.body,.act{padding-left:18px;padding-right:18px}.chk{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.prog .bar i,.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+<svg class="dots" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" id="dg"></g></svg>
+<div class="wrap">
+<div>
+<h1>ช่วยตอบแบบสอบถาม <span style="white-space:nowrap">โครงงานคณิตศาสตร์</span> ม.6/1</h1>
+<p class="sub">นักเรียน ม.6/1 รายวิชา ค33206 โครงงานคณิตศาสตร์ 2 โรงเรียนกุดชุมวิทยาคม กำลังเก็บข้อมูลจริงสำหรับโครงงาน ใช้เวลาไม่นาน คำตอบของทุกคนช่วยให้เพื่อนทำโครงงานเสร็จ</p>
+</div>
+<div class="prog" aria-live="polite">
+<p>คุณตอบแล้ว</p>
+<b id="cnt">0</b> <span id="tot">จาก 4 กลุ่ม</span>
+<div class="bar"><i id="bar"></i></div>
+</div>
+</div>
+</header>
+
+<div class="band" style="padding-top:0">
+<div class="wrap">
+<div class="how">
+<div><b>อ่านการ์ด</b><span>ดูว่าเราเป็นคนที่กลุ่มนั้นต้องการไหม</span></div>
+<div><b>กดปุ่มไปตอบ</b><span>ลิงก์เปิดในหน้าใหม่</span></div>
+<div><b>ตอบตามจริง</b><span>ไม่มีถูกหรือผิด</span></div>
+<div><b>ติ๊ก “ตอบแล้ว”</b><span>จะได้ไม่ตอบซ้ำ</span></div>
+</div>
+</div>
+</div>
+
+<main class="band" style="padding-top:8px">
+<div class="wrap grid" id="cards"></div>
+</main>
+
+<section class="band" style="padding-top:0">
+<div class="wrap rules">
+<div>
+<h2>คำชี้แจงสำหรับผู้ตอบ</h2>
+<ol>
+<li>ตอบ <b>คนละ 1 ครั้ง</b> ต่อ 1 กลุ่ม ถ้าตอบซ้ำ ข้อมูลจะนับเกินและผลโครงงานจะคลาดเคลื่อน</li>
+<li>ตอบตามความจริงของตัวเอง ไม่ต้องตอบให้ “ดูดี” คำตอบตรงไปตรงมาทำให้ผลโครงงานเชื่อถือได้</li>
+<li>อ่านหน่วยในแต่ละข้อก่อนพิมพ์ เช่น นาทีหรือวินาที เซนติเมตรหรือเมตร ใส่ผิดหน่วยตัวเลขจะใช้ไม่ได้</li>
+<li>ถ้าไม่ใช่กลุ่มคนที่การ์ดบอกไว้ ข้ามกลุ่มนั้นได้เลย</li>
+<li>บางฟอร์มถามชื่อเล่นหรืออีเมล ให้ตอบตามที่ฟอร์มถาม</li>
+<li>คำตอบใช้เพื่อการเรียนในรายวิชานี้เท่านั้น กลุ่มจะสรุปผลเป็นภาพรวม ไม่เปิดเผยคำตอบของใครเป็นรายคน</li>
+</ol>
+</div>
+<div class="box">
+<h3>เปิดลิงก์ไม่ได้ ทำอย่างไร</h3>
+<p>ฟอร์มบางอันให้เข้าบัญชี Google ก่อน ลองเข้าด้วยบัญชีโรงเรียนหรือบัญชีส่วนตัว</p>
+<p>ถ้าเปิดในแอป LINE หรือ Facebook แล้วค้าง ให้กด “เปิดในเบราว์เซอร์” (Chrome หรือ Safari)</p>
+<p>โปรแกรมของกลุ่มนมสดอาจขึ้นข้อความว่าแอปสร้างโดยผู้ใช้ Google Apps Script เป็นเรื่องปกติ ใช้งานต่อได้</p>
+<p>ยังเข้าไม่ได้ แจ้งกลุ่มเจ้าของงาน หรือครูประจำวิชา</p>
+</div>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0">
+<div class="wrap foot">ค33206 โครงงานคณิตศาสตร์ 2 · ม.6/1 · ภาคเรียนที่ 2/2569 · โรงเรียนกุดชุมวิทยาคม · ครูสมศักดิ์ น้ำทอง</div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ICON={
+people:'<circle cx="36" cy="22" r="10" fill="#fff"/><path d="M18 58c0-11 8-18 18-18s18 7 18 18z" fill="#fff"/><circle cx="16" cy="28" r="7" fill="#fff" opacity=".6"/><circle cx="56" cy="28" r="7" fill="#fff" opacity=".6"/><path d="M4 56c0-8 5-13 12-13 3 0 5 1 7 2-3 3-5 7-5 11z M68 56c0-8-5-13-12-13-3 0-5 1-7 2 3 3 5 7 5 11z" fill="#fff" opacity=".6"/>',
+clock:'<circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20v17l11 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+pill:'<g transform="rotate(-40 36 36)"><rect x="12" y="24" width="48" height="24" rx="12" fill="#fff"/><rect x="36" y="24" width="24" height="24" rx="12" fill="#fff" opacity=".55"/><rect x="34" y="24" width="4" height="24" fill="#fff" opacity=".55"/></g>',
+food:'<rect x="8" y="30" width="34" height="7" rx="3" fill="#fff" opacity=".6"/><path d="M8 28c0-10 8-16 17-16s17 6 17 16z" fill="#fff"/><rect x="8" y="40" width="34" height="10" rx="5" fill="#fff"/><path d="M48 22h18l-3 38H51z" fill="#fff" opacity=".85"/><path d="M58 22l4-12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+heart:'<path d="M36 60S8 44 8 26c0-9 7-15 15-15 6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 18-28 34-28 34z" fill="#fff"/><path d="M16 34h10l5-9 7 17 5-8h13" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const G=[
+{id:'lukma',c:'#7b3fe4',ic:'people',g:'กลุ่มลูกหมาสามตัว',t:'สมการความสำเร็จและกลยุทธ์การเลือกคณะของเด็ก ม.6',kind:'form',
+ who:['นักเรียน ม.6'],meta:'30 ข้อ · 7 หน้า · ประมาณ 5 นาที',
+ about:'ถามเรื่องการเตรียมตัวเข้ามหาวิทยาลัย: คณะและมหาวิทยาลัยเป้าหมาย รอบที่จะยื่น เกรด การแบ่งเวลา ผลงานที่ตรงกับคณะ การสนับสนุนจากครอบครัว และความพร้อมในการสมัคร',
+ tips:['เตรียมเกรดเฉลี่ยสะสม (GPAX) ปัจจุบัน และชื่อคณะ มหาวิทยาลัยที่อยากเข้า','ข้อที่ให้เลือก 1–5: 5 = มากที่สุด 1 = น้อยที่สุด เลือกตามที่ตรงกับตัวเองจริง','มีหลายหน้า กด “ถัดไป” จนถึงหน้าสุดท้าย แล้วกด “ส่ง”'],
+ url:'https://docs.google.com/forms/d/e/1FAIpQLSeZazcbjNJTgWtS1YIiwllTrDLStRZeMFkQgIiBNXswtsyfWw/viewform?usp=header'},
+{id:'khaotom',c:'#0b7a85',ic:'clock',g:'กลุ่มข้าวต้มปลาวาฬ',t:'การวิเคราะห์เวลารอคิวซื้ออาหารในโรงอาหาร',kind:'form',
+ who:['คนที่ซื้ออาหารในโรงอาหาร','พักเที่ยง 12.00–13.00 น.'],meta:'5 ข้อ · ต้องตอบทุกข้อ',
+ about:'ถามว่าซื้อร้านไหน มีคนต่อคิวอยู่ข้างหน้ากี่คน และรอคิวนานเท่าไร เพื่อหาว่าร้านไหน ช่วงไหน รอนานที่สุด',
+ tips:['ตอนเริ่มต่อคิว นับคนที่อยู่ข้างหน้า แล้วจับเวลาตั้งแต่เริ่มต่อคิวจนได้อาหาร','พิมพ์เวลาให้มีคำว่า นาที และ วินาที เช่น 3 นาที 50 วินาที จะได้ไม่สับสน','ฟอร์มถามชื่อเล่นด้วย และมีร้านให้เลือก 9 ร้าน','ซื้อหลายวัน ตอบได้วันละครั้ง'],
+ url:'https://docs.google.com/forms/d/e/1FAIpQLSfsWCUizD9q6NcEwrsWGRfXRdBpfUYjW5Oq-FjDCfHdU1obBQ/viewform'},
+{id:'nomsod',c:'#d1495b',ic:'pill',g:'กลุ่มนมสด',t:'Paracetamol Math Lab โปรแกรมคำนวณปริมาณยาพาราเซตามอล',kind:'app',
+ who:['นักเรียน ม.6'],meta:'โปรแกรมบนเว็บ · ไม่มีแบบสอบถามในหน้า',
+ about:'โปรแกรมคิดปริมาณยาจากน้ำหนักตัว (10–15 มก. ต่อน้ำหนัก 1 กก.) แล้วแปลงเป็นจำนวน มล. ของยาน้ำเชื่อม หรือจำนวนเม็ด พร้อมโชว์สูตรที่ใช้ กลุ่มอยากให้เพื่อนลองใช้',
+ tips:['กรอกอายุ (ปี) และน้ำหนัก (กิโลกรัม) ใช้ตัวเลขสมมติได้ เช่น อายุ 8 ปี น้ำหนัก 24 กก.','เลือก “ยาน้ำเชื่อม” หรือ “ยาเม็ด” และความเข้มข้นบนฉลาก','กด “คำนวณตัวอย่างทางคณิตศาสตร์” แล้วดูผลกับสูตรด้านล่าง'],
+ note:'โปรแกรมนี้เป็นสื่อเรียนคณิตศาสตร์ของนักเรียน ห้ามใช้ผลตัดสินใจใช้ยาเอง ก่อนใช้ยาจริงให้อ่านฉลากหรือถามเภสัชกร',
+ url:'https://script.google.com/macros/s/AKfycbwn91WT9WeaN6bLNuCb2B-LT0AMxwgCX7uW6jI5l-yEzB0pmUrBM7Y2fBK-babzPIBSIA/exec'},
+{id:'lukmu',c:'#8a5a2b',ic:'food',g:'กลุ่มลูกหมูสามตัว',t:'ความถี่ในการกินฟาสต์ฟู้ดกับผลการเรียน',kind:'form',
+ who:['นักเรียน ม.6'],meta:'12 ข้อ · หน้าเดียว',
+ about:'ถามว่าชอบฟาสต์ฟู้ดแค่ไหน กินบ่อยแค่ไหน กินอะไร ช่วงไหน จ่ายครั้งละเท่าไร ดื่มน้ำอัดลมด้วยไหม และเกรดเฉลี่ย เพื่อดูว่าการกินฟาสต์ฟู้ดเกี่ยวกับผลการเรียนไหม',
+ tips:['ช่องเกรดเฉลี่ย (GPAX) ไม่บังคับ แต่ขอให้ใส่ เพราะกลุ่มต้องใช้เทียบกับความถี่ที่กิน','นึกดูว่าช่วงนี้กินฟาสต์ฟู้ดกี่ครั้งต่อสัปดาห์ ก่อนเลือกคำตอบ','ชื่อเล่นไม่บังคับ'],
+ url:'https://docs.google.com/forms/d/e/1FAIpQLSdfLCee9M1AFSb1sEDII2szR2w7eCavy_QnqUCZgmD98N85-g/viewform?usp=send_form'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const KEY='m61-survey-done';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const cards=document.getElementById('cards');
+cards.innerHTML=G.map(x=>`<article class="card${done[x.id]?' done':''}" id="${x.id}" style="--c:${x.c}">
+<div class="head"><svg viewBox="0 0 72 72" aria-hidden="true">${ICON[x.ic]}</svg><div><p class="g">${esc(x.g)}</p><h2>${esc(x.t)}</h2></div></div>
+<div class="body">
+<div><h3>ใครตอบได้</h3><div class="who">${x.who.map(w=>`<span class="tag">${esc(w)}</span>`).join('')}</div><p class="meta">${esc(x.meta)}</p></div>
+<div><h3>${x.kind==='app'?'โปรแกรมทำอะไร':'ถามเรื่องอะไร'}</h3><p>${esc(x.about)}</p></div>
+<div><h3>${x.kind==='app'?'วิธีลองใช้':'ก่อนตอบ'}</h3><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+${x.note?`<p class="note">${esc(x.note)}</p>`:''}
+</div>
+<div class="act">
+<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind==='app'?'เปิดโปรแกรมลองใช้':'ไปตอบแบบสอบถาม'} <span aria-hidden="true">→</span></a>
+<button class="btn" type="button" data-copy="${x.id}">คัดลอกลิงก์</button>
+<label class="chk"><input type="checkbox" id="done-${x.id}" data-id="${x.id}"${done[x.id]?' checked':''}> ${x.kind==='app'?'ลองแล้ว':'ตอบแล้ว'}</label>
+</div>
+</article>`).join('');
+const cnt=document.getElementById('cnt'),bar=document.getElementById('bar');
+document.getElementById('tot').textContent='จาก '+G.length+' กลุ่ม';
+const upd=()=>{const n=G.filter(x=>done[x.id]).length;cnt.textContent=n;bar.style.width=(n/G.length*100)+'%'};
+upd();
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
+cards.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;document.getElementById(id).classList.toggle('done',e.target.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}upd()});
+cards.addEventListener('click',async e=>{const id=e.target.dataset.copy;if(!id)return;const x=G.find(g=>g.id===id);try{await navigator.clipboard.writeText(x.url);say('คัดลอกลิงก์ '+x.g+' แล้ว')}catch(_){say('คัดลอกไม่ได้ กดค้างที่ปุ่มไปตอบแทน')}});
+let s=7,d='';for(let i=0;i<70;i++){s=s*16807%2147483647;const xx=s%100;s=s*16807%2147483647;const yy=s%100;d+=`<circle cx="${xx}" cy="${yy}" r="${1+(i%3)}"/>`}
+document.getElementById('dg').innerHTML=d;
+}
+</script>
+</body>
+</html>
