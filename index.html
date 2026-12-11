@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>รวมแบบสอบถามโครงงาน ม.6/1</title>
-<meta name="claude:search" content="หน้าเว็บรวมลิงก์แบบสอบถาม Google Forms และโปรแกรมบนเว็บของโครงงานคณิตศาสตร์นักเรียน ม.6/1 4 กลุ่ม ผู้อ่านดูว่าแต่ละกลุ่มถามเรื่องอะไร ใครตอบได้ อ่านคำชี้แจง แล้วกดปุ่มไปตอบ ทำเครื่องหมายว่าตอบแล้ว และสแกน QR Code ของหน้า หน้าตาเหมือนบอร์ดประกาศของโรงเรียน มีการ์ดสีของแต่ละกลุ่ม">
+<meta name="claude:search" content="หน้าเว็บรวมลิงก์แบบสอบถาม Google Forms และโปรแกรมบนเว็บของโครงงานคณิตศาสตร์นักเรียน ม.6/1 4 กลุ่ม มีตราโรงเรียนที่หัวหน้า ผู้อ่านดูว่าแต่ละกลุ่มถามเรื่องอะไร ใครตอบได้ อ่านคำชี้แจง แล้วกดปุ่มไปตอบ ทำเครื่องหมายว่าตอบแล้ว และสแกน QR Code ของหน้า หน้าตาเหมือนบอร์ดประกาศของโรงเรียน มีการ์ดสีของแต่ละกลุ่ม">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,10 @@ a{color:inherit}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;position:relative}
 .top h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;letter-spacing:-.01em}
 .top .sub{font-size:18px;color:#dfe7ff;margin-top:10px;max-width:640px}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.logo{width:96px;height:auto;background:#fff;border-radius:18px;padding:8px}
+.school{font-family:'Prompt',sans-serif;font-weight:600;font-size:18px;color:#ffd23f;margin-bottom:4px}
+@media(max-width:600px){.brand{grid-template-columns:minmax(0,1fr)}.logo{width:72px}}
 .prog{background:#fff;color:#14264f;border-radius:20px;padding:16px 22px;min-width:210px}
 .prog b{font-family:'Prompt',sans-serif;font-size:40px;line-height:1}
 .prog .bar{height:10px;border-radius:5px;background:#e3e8f4;margin-top:10px;overflow:hidden}
@@ -93,9 +97,13 @@ a{color:inherit}
 <header class="top band">
 <svg class="dots" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" id="dg"></g></svg>
 <div class="wrap">
+<div class="brand">
+<img class="logo" src="logo.png" alt="ตราโรงเรียนกุดชุมวิทยาคม" width="195" height="220">
 <div>
+<p class="school">โรงเรียนกุดชุมวิทยาคม</p>
 <h1>ขอความอนุเคราะห์ตอบแบบสอบถาม <span style="white-space:nowrap">โครงงานคณิตศาสตร์</span></h1>
 <p class="sub">นักเรียนชั้นมัธยมศึกษาปีที่ 6/1 รายวิชาโครงงานคณิตศาสตร์ 2 (ค33206) โรงเรียนกุดชุมวิทยาคม อยู่ในขั้นตอนการเก็บรวบรวมข้อมูลเพื่อใช้ในการศึกษาโครงงาน จึงขอความอนุเคราะห์ท่านสละเวลาตอบแบบสอบถามหรือทดลองใช้โปรแกรมของแต่ละกลุ่ม ข้อมูลของท่านมีความสำคัญต่อความถูกต้องของผลการศึกษา</p>
+</div>
 </div>
 <div class="prog" aria-live="polite">
 <p>ท่านตอบแล้ว</p>
